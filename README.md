@@ -3,6 +3,32 @@
 코디세이에서 배운 내용을 기록하고 복습하는 **React SPA**입니다.
 코디세이 본과정 **1-2 미션 (AI/SW Basic · React SPA 만들기)** 결과물입니다.
 
+
+## 평가 항목별 근거 바로가기
+
+> 평가하시는 분이 근거를 빨리 찾을 수 있도록 요약했습니다. 자세한 내용은 아래 각 섹션에 있습니다.
+
+| 항목 | 근거 | 위치 |
+| --- | --- | --- |
+| 배포 | 배포 URL: **https://1-2-study-log.vercel.app** (Vercel, 로그인 없이 접속 가능) | `## 배포 주소` |
+| 배포 환경 CRUD 동작 | 2026-12-10 게스트 창에서 등록·조회·수정·삭제·새로고침·Not Found·요청 실패 9가지를 직접 확인한 기록 | `## 배포 환경 동작 확인` |
+| props와 state의 차이 | 아래 `props와 state 구분` 요약 | 이 섹션 |
+| Supabase 선택 이유와 연동 어려움 | 선택 이유 4가지, 연동하며 겪은 문제 6가지와 해결 방법 | `## Supabase를 선택한 이유와 연동 과정` |
+
+### props와 state 구분
+
+| 구분 | props | state |
+| --- | --- | --- |
+| 위치 | 부모 컴포넌트가 만들어 자식에게 전달 | 컴포넌트 자기 안에서 `useState`로 만듦 |
+| 소유권 | 부모가 가짐. 자식은 읽기만 함 | 그 컴포넌트가 가짐. 직접 바꿀 수 있음 |
+| 바뀌는 방법 | 부모의 state가 바뀌면 새 값이 다시 내려옴 | `setState`를 호출하면 바뀌고 화면이 다시 그려짐 |
+
+이 프로젝트의 예시:
+
+- **`LogListPage` → `LogFilter`**: 선택된 분야는 `LogListPage`의 **state**입니다. `LogFilter`는 이 값을 `value` **props**로 받아 보여 주고, 클릭하면 `onChange` **props**(함수)로 부모에게 알립니다. 부모가 state를 바꾸면 새 `value`가 다시 내려옵니다. (props는 아래로, 이벤트는 위로)
+- **`LogListPage` → `LogList` → `LogCard`**: 목록 데이터 `logs`는 `useLogs` 훅의 **state**이고, `LogList`와 `LogCard`는 이를 **props**로 받아 화면만 그립니다.
+- **`LogForm`**: 입력값 `values`, 제출 중 `submitting`은 폼 안의 **state**입니다. 처음 값(`initialValues`)과 저장 버튼 문구(`submitLabel`)는 등록·수정 페이지가 **props**로 넘겨줍니다. 그래서 같은 폼을 등록과 수정에 함께 씁니다.
+
 ## 배포 주소
 
 - 서비스: https://1-2-study-log.vercel.app
