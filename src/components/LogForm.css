@@ -1,0 +1,59 @@
+/* 왼쪽 폼 : 오른쪽 미리보기 = 2 : 1 */
+.log-form-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* 화면이 좁으면 위아래로 */
+@media (max-width: 720px) {
+  .log-form-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 폼을 담는 흰 상자 */
+.log-form {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+/* 입력칸 두 개를 한 줄에 나란히 */
+.log-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* 저장 · 취소 버튼 줄 */
+.log-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 오른쪽 미리보기 */
+.log-form-preview-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.log-form-preview {
+  padding: 16px;
+  background: #ffffff;
+  border: 1px dashed var(--color-primary);
+  border-radius: 8px;
+}
+
+.log-form-preview h3 {
+  margin: 8px 0;
+}
+
+.log-form-preview p {
+  color: var(--color-muted);
+  white-space: pre-wrap;
+}
