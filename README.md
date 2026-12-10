@@ -5,7 +5,7 @@
 
 ## 배포 주소
 
-- 서비스: (배포 후 추가)
+- 서비스: https://1-2-study-log.vercel.app
 - GitHub: https://github.com/fdyoung6-codyssey/1-2.study-log
 
 ## 주요 기능
