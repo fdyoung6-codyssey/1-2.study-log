@@ -1,0 +1,42 @@
+/* 요약 숫자 상자 3개를 한 줄에 */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.home-stat {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.home-stat-label {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.home-stat-value {
+  margin: 8px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* '최근 학습 기록' 제목 줄 */
+.home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 화면이 좁으면 숫자 상자를 세로로 */
+@media (max-width: 720px) {
+  .home-stats {
+    grid-template-columns: 1fr;
+  }
+}
