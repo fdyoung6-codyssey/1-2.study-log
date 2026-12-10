@@ -1,0 +1,6 @@
+/* 페이지 내용이 들어가는 영역 */
+.layout-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}

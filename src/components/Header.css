@@ -1,0 +1,41 @@
+/* 헤더 전체 */
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 왼쪽 서비스 이름 */
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* 오른쪽 메뉴 */
+.header-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.header-link {
+  color: var(--color-muted);
+  text-decoration: none;
+  padding: 6px 2px;
+}
+
+/* 현재 보고 있는 페이지의 메뉴 */
+.header-link.active {
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-primary);
+}
