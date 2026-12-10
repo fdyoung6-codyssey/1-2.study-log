@@ -1,0 +1,35 @@
+/* 상세 내용을 담는 흰 상자 */
+.detail-box {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+/* 윗줄: 분야 · 학습일 · 학습 시간 */
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.detail-title {
+  margin: 12px 0;
+  font-size: 26px;
+}
+
+/* 배운 내용: 줄바꿈을 그대로 보여 줌 */
+.detail-content {
+  margin: 20px 0;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* 아래 버튼 줄: 목록 / 수정 / 삭제 */
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
