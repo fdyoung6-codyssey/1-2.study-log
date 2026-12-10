@@ -1,0 +1,28 @@
+/* 동그란 배지 모양 */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-right: 6px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* 이해도 1~2: 빨강 */
+.badge-level-1,
+.badge-level-2 {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* 이해도 3: 노랑 */
+.badge-level-3 {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* 이해도 4~5: 초록 */
+.badge-level-4,
+.badge-level-5 {
+  background: #dcfce7;
+  color: #166534;
+}
