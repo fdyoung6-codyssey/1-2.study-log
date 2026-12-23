@@ -1,16 +1,24 @@
 /* 앱 전체에 적용되는 기본 스타일 */
 
-/* 색상 변수: 여기만 바꾸면 전체 색이 바뀝니다 */
+/* 색상·모양 변수: 여기만 바꾸면 전체가 바뀝니다 */
 :root {
   --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;   /* 마우스를 올렸을 때 */
+  --color-primary-soft: #eef2ff;   /* 옅은 배경 */
   --color-text: #1f2937;
   --color-muted: #6b7280;
   --color-border: #e5e7eb;
-  --color-bg: #f9fafb;
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;        /* 카드 배경 */
+  --radius: 14px;                  /* 모서리 둥글기 */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
 
-  font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Malgun Gothic', sans-serif;
   color: var(--color-text);
   background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -19,8 +27,34 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+}
+
+/* 제목 글자 간격을 살짝 좁혀서 단단해 보이게 */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 a {
   color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* 키보드로 이동할 때 지금 위치가 잘 보이게 */
+:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 2px;
+}
+
+/* 글자를 드래그했을 때 색 */
+::selection {
+  background: var(--color-primary-soft);
 }
