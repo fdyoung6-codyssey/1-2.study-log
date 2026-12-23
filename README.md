@@ -252,3 +252,29 @@ src/
 - `LogFilter`에 넘기는 `onChange={setCategory}`에는 `useCallback`을 쓰지 않았습니다. React가 만든 state 변경 함수는 처음부터 항상 같은 함수이기 때문입니다.
 - 지금은 기록이 10여 개라 속도 차이는 거의 없습니다. 기록이 수백 개로 늘어나도 불필요한 계산이 반복되지 않도록 미리 적용했습니다.
 - 작업은 `feature/memo` 브랜치에서 하고 `main`에 병합했습니다.
+
+
+## 보너스: 전역 상태 관리 (알림 Context)
+
+미션의 보너스 예시(로그인 사용자, 테마, 알림) 중 **알림**을 React Context로 관리합니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `src/contexts/toastContext.ts` | `ToastContext`와 `useToast()` 훅 |
+| `src/contexts/ToastProvider.tsx` | 알림 state를 가지고 `Toast`를 그림, 3초 뒤 자동으로 닫기 |
+| `src/main.tsx` | `BrowserRouter` 안에서 `<App />`을 `ToastProvider`로 감쌈 |
+| 등록·수정·상세 페이지 | `const { showToast } = useToast()` → `showToast('학습 기록을 저장했습니다.')` |
+
+**바꾸기 전과 후**
+
+| | 전 | 후 |
+| --- | --- | --- |
+| 알림을 띄우는 법 | `navigate('/logs', { state: { message } })`로 이동하면서 문구를 실어 보냄 | 어디서든 `showToast(message, type?)` 한 줄 |
+| 알림 코드 위치 | `Layout`이 주소의 state를 읽고 타이머까지 관리 | `ToastProvider` 한 곳 (`Layout`은 틀만 그림) |
+| 페이지 이동 없이 알림 | 불가능 | 가능 |
+
+- Provider를 페이지 바깥(`main.tsx`)에 두어서, `showToast` 직후 다른 페이지로 이동해도 알림이 사라지지 않습니다.
+- `showToast`는 `useCallback`으로, Context에 넘기는 값은 `useMemo`로 감싸서 매번 새로 만들어지지 않게 했습니다.
+- `showToast('메시지', 'error')`처럼 두 번째 값을 주면 빨간 알림이 뜹니다.
+- `useToast()`를 Provider 밖에서 쓰면 바로 에러를 내서 감싸기를 빠뜨린 실수를 빨리 알 수 있습니다.
+- 작업은 `feature/toast-context` 브랜치에서 하고 `main`에 병합했습니다.
