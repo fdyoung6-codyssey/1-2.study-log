@@ -7,12 +7,14 @@ import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
 import UnderstandingBadge from '../components/UnderstandingBadge'
+import { useToast } from '../contexts/toastContext'
 import './LogDetailPage.css'
 
 // 학습 기록 상세 (/logs/:id)
 function LogDetailPage() {
   const { id } = useParams()          // 주소의 :id 꺼내기
   const navigate = useNavigate()      // 코드로 페이지를 이동하는 함수
+  const { showToast } = useToast()    // 전역 알림 Context에서 알림 띄우는 함수를 꺼냄
   const { log, loading, error, refetch } = useLogDetail(id)
 
   const [deleting, setDeleting] = useState(false)                 // 삭제 중인지
@@ -28,8 +30,9 @@ function LogDetailPage() {
     setDeleteError(null)
     try {
       await deleteLog(log.id)
-      // 삭제 성공 → 목록으로 이동 (알림 문구도 함께 전달)
-      navigate('/logs', { state: { message: '학습 기록을 삭제했습니다.' } })
+      // 삭제 성공 → 전역 알림을 띄우고 목록으로 이동
+      showToast('학습 기록을 삭제했습니다.')
+      navigate('/logs')
     } catch {
       setDeleteError('삭제에 실패했습니다. 다시 시도하세요.')
       setDeleting(false)
