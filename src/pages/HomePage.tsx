@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useLogs } from '../hooks/useLogs'
 import LogList from '../components/LogList'
@@ -11,23 +12,26 @@ function HomePage() {
   // 목록 페이지와 같은 훅을 다시 사용합니다.
   const { logs, loading, error, refetch } = useLogs()
 
-  // ── 불러온 기록으로 요약 숫자 계산 ──
-  const totalCount = logs.length
+  // ── 불러온 기록으로 요약 숫자 계산 (보너스: useMemo) ──
+  // logs가 바뀔 때만 다시 계산하고, 그 밖의 리렌더링에서는 기억해 둔 결과를 씁니다.
+  const { totalCount, totalTimeText, averageUnderstanding } = useMemo(() => {
+    const totalCount = logs.length
 
-  // 학습 시간 합계 (비어 있는 기록은 0분으로 계산)
-  const totalMinutes = logs.reduce((sum, log) => sum + (log.study_minutes ?? 0), 0)
-  const hours = Math.floor(totalMinutes / 60)
-  const minutes = totalMinutes % 60
-  const totalTimeText = hours > 0 ? `${hours}시간 ${minutes}분` : `${minutes}분`
+    // 학습 시간 합계 (비어 있는 기록은 0분으로 계산)
+    const totalMinutes = logs.reduce((sum, log) => sum + (log.study_minutes ?? 0), 0)
+    const hours = Math.floor(totalMinutes / 60)
+    const minutes = totalMinutes % 60
+    const totalTimeText = hours > 0 ? `${hours}시간 ${minutes}분` : `${minutes}분`
 
-  // 평균 이해도 (기록이 없으면 0)
-  const averageUnderstanding =
-    totalCount === 0
-      ? 0
-      : logs.reduce((sum, log) => sum + log.understanding, 0) / totalCount
+    // 평균 이해도 (기록이 없으면 0)
+    const averageUnderstanding =
+      totalCount === 0 ? 0 : logs.reduce((sum, log) => sum + log.understanding, 0) / totalCount
 
-  // 최근 기록 3개 (useLogs가 이미 최근 순으로 정렬해 둠)
-  const recentLogs = logs.slice(0, 3)
+    return { totalCount, totalTimeText, averageUnderstanding }
+  }, [logs])
+
+  // 최근 기록 3개도 logs가 바뀔 때만 새로 자릅니다.
+  const recentLogs = useMemo(() => logs.slice(0, 3), [logs])
 
   // 상태에 따라 아래쪽 내용을 고릅니다.
   function renderContent() {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLogs } from '../hooks/useLogs'
 import LogFilter from '../components/LogFilter'
@@ -16,9 +16,12 @@ function LogListPage() {
   // 선택된 분야 ('' 이면 전체)
   const [category, setCategory] = useState('')
 
-  // 선택된 분야의 기록만 골라냅니다. (category가 바뀌면 다시 계산 → 화면 변경)
-  const filteredLogs =
-    category === '' ? logs : logs.filter((log) => log.category === category)
+  // 선택된 분야의 기록만 골라냅니다. (보너스: useMemo)
+  // logs나 category가 바뀔 때만 다시 거르고, 그 밖의 리렌더링에서는 기억해 둔 결과를 씁니다.
+  const filteredLogs = useMemo(
+    () => (category === '' ? logs : logs.filter((log) => log.category === category)),
+    [logs, category],
+  )
 
   // 상태에 따라 보여 줄 내용을 하나만 고릅니다.
   function renderContent() {
